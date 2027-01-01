@@ -1,0 +1,23 @@
+# SecureCheck — local Streamlit settings (companion to app.py).
+
+[browser]
+# Turn off Streamlit's anonymous usage statistics so the app stays fully local.
+gatherUsageStats = false
+
+[client]
+# Hide developer actions (Deploy, Rerun, Clear cache) for a clean portfolio UI.
+toolbarMode = "viewer"
+
+[server]
+# Serve the self-hosted fonts from ./static on this machine only.
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#45C08D"
+backgroundColor = "#0B1012"
+secondaryBackgroundColor = "#131A1D"
+textColor = "#EDF3F1"
+borderColor = "#233033"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"

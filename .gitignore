@@ -1,0 +1,18 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment/secrets files
+.env
+
+# OS-generated files
+.DS_Store
+
+# Internal project planning notes (not for the public repo)
+PLAN.md
+.playwright-mcp/
+.streamlit/credentials.toml
