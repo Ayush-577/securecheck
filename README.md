@@ -303,3 +303,5 @@ securecheck/
 
 *Built as a learning project focused on clean separation of concerns,
 automated testing, and strict local-only privacy.*
+---
+*Verified with automated security & code review.*
