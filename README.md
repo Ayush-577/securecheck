@@ -305,3 +305,6 @@ securecheck/
 automated testing, and strict local-only privacy.*
 ---
 *Verified with automated security & code review.*
+
+---
+*Verified with automated security & code review.*
