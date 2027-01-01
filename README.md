@@ -1,6 +1,6 @@
-# SecureCheck — Password Security Analyzer
+﻿# SecureCheck â€” Password Security Analyzer
 
-SecureCheck is a small Python tool that checks how strong a password is —
+SecureCheck is a small Python tool that checks how strong a password is â€”
 entirely on your own computer. Type a password, and it instantly reports the
 length, character checks, a **Weak / Medium / Strong** rating, an estimated
 **entropy score in bits**, and plain-language suggestions for improvement.
@@ -33,18 +33,18 @@ It is available two ways:
 
 ## Features
 
-- **Length, case, digit & symbol checks** — verifies uppercase letters,
+- **Length, case, digit & symbol checks** â€” verifies uppercase letters,
   lowercase letters, numbers, and special characters are present.
-- **Strength classification** — a simple, explainable **Weak / Medium /
+- **Strength classification** â€” a simple, explainable **Weak / Medium /
   Strong** rating (short passwords and known weak patterns are always Weak).
-- **Weak-pattern detection** — flags passwords containing common patterns
+- **Weak-pattern detection** â€” flags passwords containing common patterns
   such as `password`, `123456`, or `qwerty` (case-insensitive, e.g.
   `PASSWORD` is caught too).
-- **Approximate entropy** — an estimated unpredictability score in bits
+- **Approximate entropy** â€” an estimated unpredictability score in bits
   (more on this below).
-- **Improvement suggestions** — concrete, beginner-friendly tips like
+- **Improvement suggestions** â€” concrete, beginner-friendly tips like
   "Make it longer (aim for at least 12 characters)".
-- **Two interfaces** — a terminal CLI and a local Streamlit web app that
+- **Two interfaces** â€” a terminal CLI and a local Streamlit web app that
   share exactly the same analysis logic.
 
 ---
@@ -59,7 +59,7 @@ machine, and it never outlives the current analysis.**
 | **100% local, in-memory analysis** | Every rule runs inside your local Python process. The password exists only in memory while it is being checked, and is gone when the analysis finishes. |
 | **Zero file or database storage** | No password is ever written to disk, cached, or stored in any database. The web app deliberately uses no result caching. |
 | **Zero logging** | No password is ever printed to logs, saved in history, or echoed back in output. The CLI also hides your typing as you enter it. |
-| **Zero external APIs** | No network calls are made — not for analysis, not for fonts, scripts, or "phone-home" checks. The web app loads no external resources at all. |
+| **Zero external APIs** | No network calls are made â€” not for analysis, not for fonts, scripts, or "phone-home" checks. The web app loads no external resources at all. |
 | **Fictional examples only** | Every example, test, and screenshot in this project uses invented passwords (e.g. `FakePass123!`). Real passwords are never used anywhere in the codebase. |
 
 ---
@@ -71,29 +71,29 @@ and no two files do the same job.
 
 ```text
 securecheck/
-├── analyzer.py             # ALL password rules (pure logic, no I/O)
-├── cli.py                  # Terminal interface (input + display only)
-├── app.py                  # Streamlit web interface (presentation only)
-└── tests/
-    └── test_analyzer.py    # Automated tests for analyzer.py
+â”œâ”€â”€ analyzer.py             # ALL password rules (pure logic, no I/O)
+â”œâ”€â”€ cli.py                  # Terminal interface (input + display only)
+â”œâ”€â”€ app.py                  # Streamlit web interface (presentation only)
+â””â”€â”€ tests/
+    â””â”€â”€ test_analyzer.py    # Automated tests for analyzer.py
 ```
 
-- **`analyzer.py` — the brain.** Every password rule lives here: length,
+- **`analyzer.py` â€” the brain.** Every password rule lives here: length,
   case, digit, and symbol checks; weak-pattern detection; entropy; strength
-  classification; and suggestions. It is pure logic — it never reads input,
+  classification; and suggestions. It is pure logic â€” it never reads input,
   writes output, or touches the network. Its combined entry point
   `analyze_password()` returns `(classification, entropy_bits, suggestions)`.
-- **`cli.py` — the terminal front door.** It reads a password with hidden
+- **`cli.py` â€” the terminal front door.** It reads a password with hidden
   input (`getpass`), calls `analyzer.py`, and prints the results. It contains
   no password rules of its own.
-- **`app.py` — the web front door.** A thin presentation layer: it turns
+- **`app.py` â€” the web front door.** A thin presentation layer: it turns
   analyzer results into a visual meter, checklist, and tables. It imports the
   same functions from `analyzer.py` and duplicates no logic.
-- **`tests/test_analyzer.py` — the safety net.** Automated tests that check
+- **`tests/test_analyzer.py` â€” the safety net.** Automated tests that check
   each analyzer function in isolation using only fictional test passwords.
 
 Because both interfaces import the same `analyzer.py`, the CLI and the web UI
-can never disagree about what makes a password weak — there is only one
+can never disagree about what makes a password weak â€” there is only one
 source of truth. This also makes the logic easy to test and easy to change.
 
 ---
@@ -104,7 +104,7 @@ Entropy is a measure of **unpredictability**: roughly, how many guesses an
 attacker would need on average. SecureCheck estimates it with:
 
 ```text
-entropy ≈ L × log₂(N)
+entropy â‰ˆ L Ã— logâ‚‚(N)
 ```
 
 - **L** = password length (number of characters)
@@ -116,12 +116,12 @@ entropy ≈ L × log₂(N)
 
 **Example:** the fictional password `FakePass123!` is 12 characters long and
 uses all four pools, so N = 26 + 26 + 10 + 32 = 94. Its entropy is
-12 × log₂(94) ≈ **78.66 bits**.
+12 Ã— logâ‚‚(94) â‰ˆ **78.66 bits**.
 
 **Why this is only an estimate:**
 
 1. **It assumes every character was chosen uniformly at random.** Real
-   passwords rarely are — people reuse names, words, and keyboard patterns.
+   passwords rarely are â€” people reuse names, words, and keyboard patterns.
    A long but predictable password (for example `dragon42`) scores well on
    paper, yet dictionary attacks try common words first, so its true
    unpredictability is far lower.
@@ -131,7 +131,7 @@ uses all four pools, so N = 26 + 26 + 10 + 32 = 94. Its entropy is
 3. **It ignores context** such as password reuse, previous leaks, or
    account-specific attack rates.
 
-Treat the entropy number as *context*, not a guarantee — length plus genuine
+Treat the entropy number as *context*, not a guarantee â€” length plus genuine
 randomness is the reliable defense.
 
 ---
@@ -144,16 +144,16 @@ randomness is the reliable defense.
 python --version
 ```
 
-**Step 1 — Get the code**
+**Step 1 â€” Get the code**
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com
 cd securecheck
 ```
 
 (Or download the project folder and open a terminal inside it.)
 
-**Step 2 — (Recommended) create a virtual environment**
+**Step 2 â€” (Recommended) create a virtual environment**
 
 ```bash
 python -m venv .venv
@@ -164,7 +164,7 @@ Activate it:
 - **Windows:** `.venv\Scripts\activate`
 - **macOS / Linux:** `source .venv/bin/activate`
 
-**Step 3 — Install dependencies**
+**Step 3 â€” Install dependencies**
 
 ```bash
 pip install -r requirements.txt
@@ -190,7 +190,7 @@ Add `-v` for verbose output listing each test:
 python -m unittest discover -s tests -v
 ```
 
-You should see output ending in `OK` — that means every check (length, case,
+You should see output ending in `OK` â€” that means every check (length, case,
 digits, symbols, weak patterns, entropy, classification, and suggestions)
 passed.
 
@@ -205,14 +205,14 @@ python cli.py
 ```
 
 1. You'll be prompted: `Enter a password to check (input hidden):`
-   — your typing is hidden, like a real password prompt.
+   â€” your typing is hidden, like a real password prompt.
 2. Press **Enter**, and SecureCheck prints:
    - length and Yes/No checks for uppercase, lowercase, digits, and special
      characters,
    - the **Weak / Medium / Strong** classification,
    - the approximate entropy in bits (with the "approximation" disclaimer),
    - a list of concrete improvement suggestions.
-3. Press **Ctrl+C** (or close the terminal) when done — nothing is saved.
+3. Press **Ctrl+C** (or close the terminal) when done â€” nothing is saved.
 
 **Example session (fictional password):**
 
@@ -253,7 +253,7 @@ Then:
 
 1. Your browser opens **http://localhost:8501** automatically (if not, open
    that address yourself).
-2. Type a password into the masked input field — or click a demo preset
+2. Type a password into the masked input field â€” or click a demo preset
    (**Weak / Medium / Strong Sample**) to try the tool with fictional
    examples.
 3. Read the classification, entropy estimate, checklist, and suggestions.
@@ -270,15 +270,15 @@ is never written to disk, logged, cached, or sent anywhere.
 > `FakePass123!` and the invented strong sample). No real password has ever
 > been used in this project.
 
-### Web UI — strong result
+### Web UI â€” strong result
 
 ![Strong Analysis](assets/demo-strong.png)
 
-### Web UI — weak result with pattern warning
+### Web UI â€” weak result with pattern warning
 
 ![Weak Analysis](assets/demo-weak.png)
 
-### CLI — full analysis output
+### CLI â€” full analysis output
 
 ![CLI Output](assets/demo-cli.png)
 
@@ -288,15 +288,15 @@ is never written to disk, logged, cached, or sent anywhere.
 
 ```text
 securecheck/
-├── .gitignore              # Files Git should ignore (caches, venv, PLAN.md…)
-├── README.md               # This file
-├── requirements.txt        # Python dependencies (streamlit)
-├── analyzer.py             # Core analysis logic — the single source of truth
-├── cli.py                  # Command-line interface
-├── app.py                  # Streamlit web interface
-├── assets/                 # Screenshot images (fictional examples only)
-└── tests/
-    └── test_analyzer.py    # Automated tests (fictional inputs only)
+â”œâ”€â”€ .gitignore              # Files Git should ignore (caches, venv, PLAN.mdâ€¦)
+â”œâ”€â”€ README.md               # This file
+â”œâ”€â”€ requirements.txt        # Python dependencies (streamlit)
+â”œâ”€â”€ analyzer.py             # Core analysis logic â€” the single source of truth
+â”œâ”€â”€ cli.py                  # Command-line interface
+â”œâ”€â”€ app.py                  # Streamlit web interface
+â”œâ”€â”€ assets/                 # Screenshot images (fictional examples only)
+â””â”€â”€ tests/
+    â””â”€â”€ test_analyzer.py    # Automated tests (fictional inputs only)
 ```
 
 ---
